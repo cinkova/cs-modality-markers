@@ -1,0 +1,29 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "bara_seem"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: about.qmd
+        text: About
+        # tady uz si vymysli osnovu, co vsechno budes ukazovat. 
+     # - href: reports/overview.qmd # takhle se to pise - cesta k souboru bez uvozovek 
+      # - text: Overview # text zalozky taky bez uvozovek
+      # 
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    self-contained: false # jinak moc velky soubor pro github/bude zlobit jinak
+execute: 
+  freeze: auto
+editor: visual
+

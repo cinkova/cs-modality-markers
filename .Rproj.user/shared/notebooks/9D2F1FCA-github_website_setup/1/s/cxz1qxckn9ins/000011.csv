@@ -1,0 +1,6 @@
+"0","git branch -M main
+git push -u origin main"
+"1","branch 'main' set up to track 'origin/main'.
+"
+"2","Everything up-to-date
+"

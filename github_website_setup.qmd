@@ -1,0 +1,117 @@
+---
+title: "First-time setup on a new machine"
+---
+
+```{r}
+library(here)
+```
+
+Create a `.git` folder in the project folder:
+```{bash}
+git init
+```
+
+```{bash}
+git config --global user.email "cinkova@ufal.mff.cuni.cz"
+git config --global user.name "cinkova"
+```
+
+
+In my local repository, manage branches. `-M` = rename forcibly to `main`
+```{bash}
+git branch -M main
+git branch # if empty, git says it has no default branch. 
+```
+
+This is what is currently the default
+```{bash}
+git config --global init.defaultBranch 
+```
+In some git versions, the main branch is called `master` and this would be incompatible with the github default. So I just double-checked. 
+
+
+```{bash}
+git status
+```
+
+
+I should have created a .gitignore file that would contain this below. I did it manually. 
+
+
+```
+# RStudio
+.Rproj.user/
+
+# Workspace
+.RData
+.Rhistory
+
+# Quarto cache
+.quarto/
+
+# Operating system cruft
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+
+# R package build artifacts
+*.tar.gz
+
+# Logs
+*.log
+
+# github metafiles
+github_website_setup.qmd
+
+# Raw data
+data/raw/
+
+
+```
+
+```{bash}
+git status
+```
+
+
+
+Add all files into the versioning
+```{bash}
+git add .
+```
+
+
+
+```{bash}
+git remote add origin https://github.com/cinkova/cs-modality-markers.git
+```
+
+
+
+
+```{bash}
+git remote -v
+```
+
+```{bash}
+git add .
+git commit -m "initial project setup"
+```
+```{bash}
+git branch -M main
+git push -u origin main
+```
+
+```{bash}
+git config --global init.defaultBranch 
+```
+
+
+
+
+```{bash}
+git push -u origin main
+```

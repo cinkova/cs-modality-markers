@@ -1,0 +1,30 @@
+# RStudio
+.Rproj.user/
+
+# Workspace
+.RData
+.Rhistory
+
+# Quarto cache
+.quarto/
+
+# Operating system cruft
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+
+# R package build artifacts
+*.tar.gz
+
+# Logs
+*.log
+
+# github metafiles
+github_website_setup.qmd
+
+# Raw data
+data/raw/
+
