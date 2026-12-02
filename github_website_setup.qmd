@@ -7,6 +7,7 @@ library(here)
 ```
 
 Create a `.git` folder in the project folder:
+
 ```{bash}
 git init
 ```
@@ -16,29 +17,30 @@ git config --global user.email "cinkova@ufal.mff.cuni.cz"
 git config --global user.name "cinkova"
 ```
 
-
 In my local repository, manage branches. `-M` = rename forcibly to `main`
+
 ```{bash}
 git branch -M main
 git branch # if empty, git says it has no default branch. 
 ```
 
 This is what is currently the default
+
 ```{bash}
 git config --global init.defaultBranch 
 ```
-In some git versions, the main branch is called `master` and this would be incompatible with the github default. So I just double-checked. 
 
+In some git versions, the main branch is called `master` and this would be incompatible with the github default. So I just double-checked.
 
 ```{bash}
 git status
 ```
 
+I found out that I did not have a .gitignore file. When setting up the project with Quarto, I have certainly ticked the option "set up a github repository", which created a .git folder and the .gitignore file with reasonable content, but then I messed up something when connecting this project to a new empty repo on github and had to delete all this infrastructure. Therefore I had to create it here from scratch, as if I had not have had Quarto do it for me.
 
-I should have created a .gitignore file that would contain this below. I did it manually. 
+This is my .gitignore file now.
 
-
-```
+```         
 # RStudio
 .Rproj.user/
 
@@ -69,49 +71,46 @@ github_website_setup.qmd
 # Raw data
 data/raw/
 
-
 ```
+
+The raw data will be visible anyway, because I had committed them before.
 
 ```{bash}
 git status
 ```
 
-
-
 Add all files into the versioning
+
 ```{bash}
 git add .
 ```
-
-
 
 ```{bash}
 git remote add origin https://github.com/cinkova/cs-modality-markers.git
 ```
 
-
-
-
 ```{bash}
-git remote -v
-```
 
-```{bash}
-git add .
 git commit -m "initial project setup"
 ```
+
 ```{bash}
-git branch -M main
+
 git push -u origin main
 ```
 
 ```{bash}
-git config --global init.defaultBranch 
+git push -u origin main
 ```
 
-
-
+```{bash}
+git rm -r --cached data/raw
+```
 
 ```{bash}
-git push -u origin main
+git commit -m "REmove raw data from repository"
+```
+
+```{bash}
+git push
 ```

@@ -26,5 +26,9 @@ Thumbs.db
 github_website_setup.qmd
 
 # Raw data
-data/raw/
+data/
+*.xlsx
+*.csv
+*.tsv
+
 
